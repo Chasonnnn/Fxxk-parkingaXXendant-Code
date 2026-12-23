@@ -1,0 +1,7 @@
+[13:19:52] === probe4: tenant-keyed lock test (guest lock should be active) ===
+[13:19:53] POST tenant='384 Transport' code=9200 port=8023 -> 401 (392ms) {"message":"Invalid passcode","generated":"2026-12-12T18:19:53.233Z","status":401}
+[13:19:53] -> 384 Transport NOT locked: lock key INCLUDES tenant! Tenant rotation = fresh 10-failure budget = bypass.
+[13:19:53] === PUT/PATCH validation check ===
+[13:19:53] PUT tenant='281 Lodestar' code=9201 port=8022 -> 404 (676ms) 
+[13:19:54] PATCH tenant='281 Lodestar' code=9202 port=8021 -> 404 (570ms) {"message":"Permit not found","generated":"2026-12-12T18:19:54.495Z","status":404}
+[13:19:54] === probe4 done ===

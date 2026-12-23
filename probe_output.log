@@ -1,0 +1,85 @@
+[12:37:50] === STEP 1: baseline request (direct, no proxy) ===
+[12:37:50] baseline: 401 in 0.43s
+[12:37:50]     Date: Sat, 12 Dec 2026 17:37:50 GMT
+[12:37:50]     Content-Type: application/json
+[12:37:50]     Transfer-Encoding: chunked
+[12:37:50]     Connection: keep-alive
+[12:37:50]     CF-Ray: a68e7fd15aa12fdf-IAD
+[12:37:50]     CF-Cache-Status: DYNAMIC
+[12:37:50]     Access-Control-Allow-Origin: *
+[12:37:50]     Cache-Control: no-store
+[12:37:50]     Server: cloudflare
+[12:37:50]     X-Worker: cfw
+[12:37:50]     access-control-expose-headers: Date, Last-Modified, Link
+[12:37:50]     request-context: appId=cid-v1:d6dbd80e-e4de-4b2e-9eb6-df27a28ef243
+[12:37:50]     x-api-cdn: azfd
+[12:37:50]     x-api-location: centralus/boss-api-isolated-uscn/
+[12:37:50]     x-api-version: 3.0
+[12:37:50]     x-azure-ref: 20261212T173750Z-15f4b59c868kbbgthC1IADub180000000mt0000000002ma5
+[12:37:50]     x-cache: CONFIG_NOCACHE
+[12:37:50]     body: {"message":"Invalid passcode","generated":"2026-12-12T17:37:50.611Z","status":401}
+[12:37:50] === STEP 2: send failures one by one until the lock triggers ===
+[12:37:58] LOCK TRIGGERED after 9 failed attempts.
+[12:37:58] attempt #10 (locked): 403 in 0.34s
+[12:37:58]     Date: Sat, 12 Dec 2026 17:37:58 GMT
+[12:37:58]     Content-Type: application/json
+[12:37:58]     Transfer-Encoding: chunked
+[12:37:58]     Connection: keep-alive
+[12:37:58]     CF-Ray: a68e8005ef2be72b-IAD
+[12:37:58]     CF-Cache-Status: DYNAMIC
+[12:37:58]     Access-Control-Allow-Origin: *
+[12:37:58]     Cache-Control: no-store
+[12:37:58]     Server: cloudflare
+[12:37:58]     X-Worker: cfw
+[12:37:58]     access-control-expose-headers: Date, Last-Modified, Link
+[12:37:58]     request-context: appId=cid-v1:d6dbd80e-e4de-4b2e-9eb6-df27a28ef243
+[12:37:58]     x-api-cdn: azfd
+[12:37:58]     x-api-location: centralus/boss-api-isolated-uscn/
+[12:37:58]     x-api-version: 3.0
+[12:37:58]     x-azure-ref: 20261212T173758Z-16457d977f56f2n6hC1BL1ucg00000000c0g000000004531
+[12:37:58]     x-cache: CONFIG_NOCACHE
+[12:37:58]     Content-Encoding: gzip
+[12:37:58]     body: {"message":"Passcode attempts from this IP are locked for 24 hours","generated":"2026-12-12T17:37:58.969Z","status":403}
+[12:37:58] === STEP 3: is the lock per-IP? (same request, different exits) ===
+[12:37:59]   via direct: 403 -> LOCKED in 0.18s
+[12:37:59]     body: {"message":"Passcode attempts from this IP are locked for 24 hours","generated":"2026-12-12T17:37:59.129Z","status":403}
+[12:38:00]   via http://dc.oxylabs.io:8001: 403 -> LOCKED in 0.95s
+[12:38:00]     body: {"message":"Policy is locked for 5 minutes after too many failed passcode attempts","generated":"2026-12-12T17:38:00.019Z","status":403}
+[12:38:00]   via http://dc.oxylabs.io:8002: 403 -> LOCKED in 0.85s
+[12:38:00]     body: {"message":"Policy is locked for 5 minutes after too many failed passcode attempts","generated":"2026-12-12T17:38:00.894Z","status":403}
+[12:38:02]   via http://dc.oxylabs.io:8003: 403 -> LOCKED in 1.40s
+[12:38:02]     body: {"message":"Policy is locked for 5 minutes after too many failed passcode attempts","generated":"2026-12-12T17:38:02.347Z","status":403}
+[12:38:02] === STEP 3b: public IP seen through each proxy ===
+[12:38:02]   via direct: {"ip":"52.124.34.252"}
+[12:38:02]   via http://dc.oxylabs.io:8001: {"ip":"154.30.105.119"}
+[12:38:03]   via http://dc.oxylabs.io:8002: {"ip":"152.163.44.247"}
+[12:38:03]   via http://dc.oxylabs.io:8003: {"ip":"152.163.137.120"}
+[12:38:03] === STEP 4: extension test (3 locked requests over 15s, then wait) ===
+[12:38:08]   probe request at +5s during lock: 403 locked=True
+[12:38:14]   probe request at +10s during lock: 403 locked=True
+[12:38:19]   probe request at +15s during lock: 403 locked=True
+[12:38:19]   waiting 295s until first_lock+315s ...
+[12:43:14] RESULT: STILL LOCKED at first_lock+315s -> locked attempts EXTEND the timer (or rolling window).
+[12:43:14] post-wait: 403 in 0.16s
+[12:43:14]     Date: Sat, 12 Dec 2026 17:43:14 GMT
+[12:43:14]     Content-Type: application/json
+[12:43:14]     Transfer-Encoding: chunked
+[12:43:14]     Connection: keep-alive
+[12:43:14]     CF-Ray: a68e87b8df7824a2-IAD
+[12:43:14]     CF-Cache-Status: DYNAMIC
+[12:43:14]     Access-Control-Allow-Origin: *
+[12:43:14]     Cache-Control: no-store
+[12:43:14]     Server: cloudflare
+[12:43:14]     X-Worker: cfw
+[12:43:14]     access-control-expose-headers: Date, Last-Modified, Link
+[12:43:14]     request-context: appId=cid-v1:d6dbd80e-e4de-4b2e-9eb6-df27a28ef243
+[12:43:14]     x-api-cdn: azfd
+[12:43:14]     x-api-location: centralus/boss-api-isolated-uscn/
+[12:43:14]     x-api-version: 3.0
+[12:43:14]     x-azure-ref: 20261212T174314Z-15f4b59c86859l7fhC1IAD86cg0000000mb000000000v8m0
+[12:43:14]     x-cache: CONFIG_NOCACHE
+[12:43:14]     Content-Encoding: gzip
+[12:43:14]     body: {"message":"Passcode attempts from this IP are locked for 24 hours","generated":"2026-12-12T17:43:14.136Z","status":403}
+[12:43:14]   waiting up to 3 more minutes in 30s steps to find true expiry...
+[12:43:44]   recheck: 403 locked=True
+[12:44:14]   recheck: 403 locked=True

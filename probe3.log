@@ -1,0 +1,8 @@
+[13:18:30] === Phase A/B: resident policy during/after guest lock ===
+[13:18:30] POST policy=343p5eb4 code=9000 port=8025 -> 403 (420ms) {"message":"Policy is locked for 5 minutes after too many failed passcode attempts","generated":"2026-12-12T18:18:30.761Z","status":403}
+[13:18:30] -> Resident policy POLICY lock after 0 failed attempts (code 9000)
+[13:18:30] === Phase C: GET validation path ===
+[13:18:31] GET policy=vrx2zeq3 code=9100 port=8026 -> 404 (452ms) {"message":"Permit not found","generated":"2026-12-12T18:18:31.215Z","status":404}
+[13:18:31] -> GET single probe: status=404
+[13:18:31] -> GET did not validate passcodes (unexpected status); no free validation path here
+[13:18:31] === probe3 done ===

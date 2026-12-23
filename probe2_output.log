@@ -1,0 +1,10 @@
+[12:44:45] === A: is the policy lock cleared? (fresh port 8004) ===
+[12:44:45]   403 in 0.42s, lock=policy
+[12:44:45]   body: {"message":"Policy is locked for 5 minutes after too many failed passcode attempts","generated":"2026-12-12T17:44:45.379Z","status":403}
+[12:44:45]   Still locked. Polling port 8005 every 30s until cleared (max 15 min)...
+[12:49:52]   Cleared: 401 lock=None
+[12:49:52] === B: count failures until the next policy lock (ports 8004-8011) ===
+[12:50:00]   POLICY LOCK on request #10 via :8005 (9 failures accepted before it).
+[12:50:00]   body: {"message":"Policy is locked for 5 minutes after too many failed passcode attempts","generated":"2026-12-12T17:50:00.077Z","status":403}
+[12:50:00] === C: no requests until lock+315s, then check fresh port 8012 ===
+[12:50:00]   sleeping 315s...

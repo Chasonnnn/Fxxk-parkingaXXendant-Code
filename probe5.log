@@ -1,0 +1,18 @@
+[13:20:58] === probe5 phase 1: 384 Transport, 14 fails, port 8019 ===
+[13:20:58] code=9300 tenant='384 Transport' -> 401 (540ms) {"message":"Invalid passcode","generated":"2026-12-12T18:20:58.579Z","status":401}
+[13:20:59] code=9301 tenant='384 Transport' -> 401 (633ms) {"message":"Invalid passcode","generated":"2026-12-12T18:20:59.622Z","status":401}
+[13:21:00] code=9302 tenant='384 Transport' -> 401 (665ms) {"message":"Invalid passcode","generated":"2026-12-12T18:21:00.686Z","status":401}
+[13:21:01] code=9303 tenant='384 Transport' -> 401 (749ms) {"message":"Invalid passcode","generated":"2026-12-12T18:21:01.782Z","status":401}
+[13:21:02] code=9304 tenant='384 Transport' -> 401 (510ms) {"message":"Invalid passcode","generated":"2026-12-12T18:21:02.761Z","status":401}
+[13:21:03] code=9305 tenant='384 Transport' -> 401 (553ms) {"message":"Invalid passcode","generated":"2026-12-12T18:21:03.699Z","status":401}
+[13:21:04] code=9306 tenant='384 Transport' -> 401 (636ms) {"message":"Invalid passcode","generated":"2026-12-12T18:21:04.650Z","status":401}
+[13:21:05] code=9307 tenant='384 Transport' -> 401 (536ms) {"message":"Invalid passcode","generated":"2026-12-12T18:21:05.704Z","status":401}
+[13:21:06] code=9308 tenant='384 Transport' -> 401 (504ms) {"message":"Invalid passcode","generated":"2026-12-12T18:21:06.614Z","status":401}
+[13:21:07] code=9309 tenant='384 Transport' -> 403 (561ms) {"message":"Policy is locked for 5 minutes after too many failed passcode attempts","generated":"2026-12-12T18:21:07.523Z","status":403}
+[13:21:07] -> 384 policy lock on attempt #10 (threshold check: expect ~10). No IP-lock message seen, so far the per-IP counter is NOT global.
+[13:21:07] === probe5 phase 2: third tenant 231 Waypoint, same port 8019 ===
+[13:21:08] code=9400 tenant='231 Waypoint' -> 401 (502ms) {"message":"Invalid passcode","generated":"2026-12-12T18:21:08.086Z","status":401}
+[13:21:08] code=9401 tenant='231 Waypoint' -> 401 (499ms) {"message":"Invalid passcode","generated":"2026-12-12T18:21:08.586Z","status":401}
+[13:21:09] code=9402 tenant='231 Waypoint' -> 401 (575ms) {"message":"Invalid passcode","generated":"2026-12-12T18:21:09.162Z","status":401}
+[13:21:09] -> 231 Waypoint got fresh budget on the same IP: tenant rotation resets BOTH lock tiers.
+[13:21:09] === probe5 done ===

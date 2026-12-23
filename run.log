@@ -1,0 +1,141 @@
+Starting run: 1 target(s), 101 code(s) to check, 10 workers, pacing 0.0s between requests.
+[<function now_str at 0x107ec2fb0>] First DENIED response for code 5000 (full dump; later ones are one line):
+    Date: Sat, 12 Dec 2026 18:12:27 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    CF-Ray: a68eb2846eabb506-IAD
+    CF-Cache-Status: DYNAMIC
+    Access-Control-Allow-Origin: *
+    Cache-Control: no-store
+    Server: cloudflare
+    X-Worker: cfw
+    access-control-expose-headers: Date, Last-Modified, Link
+    request-context: appId=cid-v1:d6dbd80e-e4de-4b2e-9eb6-df27a28ef243
+    x-api-cdn: azfd
+    x-api-location: centralus/boss-api-isolated-uscn/
+    x-api-version: 3.0
+    x-azure-ref: 20261212T181226Z-17774947c47crhxrhC1BL167sg0000000dsg000000006wxb
+    x-cache: CONFIG_NOCACHE
+    body: {"message":"Invalid passcode","generated":"2026-12-12T18:12:27.078Z","status":401}
+[<function now_str at 0x107ec2fb0>] x 5000 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5008 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5006 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5007 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5002 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5009 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5001 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5003 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5004 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5005 DENIED (401) Invalid passcode
+--- Progress: 10/101 | {'DENIED': 10} | 747.2 codes/min | ETA 0.1 min ---
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:17:42 (code 5011 will be retried).
+[<function now_str at 0x107ec2fb0>] First LOCKED response for code 5011 (full dump; later ones are one line):
+    Date: Sat, 12 Dec 2026 18:12:27 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    CF-Ray: a68eb287ab642d4d-EWR
+    CF-Cache-Status: DYNAMIC
+    Access-Control-Allow-Origin: *
+    Cache-Control: no-store
+    Server: cloudflare
+    X-Worker: cfw
+    access-control-expose-headers: Date, Last-Modified, Link
+    request-context: appId=cid-v1:d6dbd80e-e4de-4b2e-9eb6-df27a28ef243
+    x-api-cdn: azfd
+    x-api-location: centralus/boss-api-isolated-uscn/
+    x-api-version: 3.0
+    x-azure-ref: 20261212T181227Z-16d4694b74bsk9w9hC1EWR345s0000000b6g00000000b9tc
+    x-cache: CONFIG_NOCACHE
+    Content-Encoding: gzip
+    body: {"message":"Policy is locked for 5 minutes after too many failed passcode attempts","generated":"2026-12-12T18:12:27.543Z","status":403}
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:17:42 (code 5010 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:17:42 (code 5012 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:17:42 (code 5014 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:17:42 (code 5015 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:17:42 (code 5013 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:17:42 (code 5016 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:17:42 (code 5019 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:17:43 (code 5018 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:17:43 (code 5017 will be retried).
+[<function now_str at 0x107ec2fb0>] First DENIED response for code 5017 (full dump; later ones are one line):
+    Date: Sat, 12 Dec 2026 18:17:43 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    CF-Ray: a68eba409c896c30-DFW
+    CF-Cache-Status: DYNAMIC
+    Access-Control-Allow-Origin: *
+    Cache-Control: no-store
+    Server: cloudflare
+    X-Worker: cfw
+    access-control-expose-headers: Date, Last-Modified, Link
+    request-context: appId=cid-v1:d6dbd80e-e4de-4b2e-9eb6-df27a28ef243
+    x-api-cdn: azfd
+    x-api-location: centralus/boss-api-isolated-uscn/
+    x-api-version: 3.0
+    x-azure-ref: 20261212T181743Z-16dfb987bf7wmfhdhC1DFWwwm0000000054g000000002t08
+    x-cache: CONFIG_NOCACHE
+    body: {"message":"Invalid passcode","generated":"2026-12-12T18:17:43.929Z","status":401}
+[<function now_str at 0x107ec2fb0>] x 5017 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5019 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5018 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5013 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5012 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5010 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5014 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5016 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5015 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5025 DENIED (401) Invalid passcode
+--- Progress: 20/101 | {'DENIED': 20} | 3.8 codes/min | ETA 21.5 min ---
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:22:59 (code 5026 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:22:59 (code 5024 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:22:59 (code 5020 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:22:59 (code 5027 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:22:59 (code 5021 will be retried).[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:22:59 (code 5022 will be retried).
+
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:22:59 (code 5023 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:22:59 (code 5028 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:22:59 (code 5011 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:23:00 (code 5029 will be retried).
+[<function now_str at 0x107ec2fb0>] First DENIED response for code 5020 (full dump; later ones are one line):
+    Date: Sat, 12 Dec 2026 18:23:00 GMT
+    Content-Type: application/json
+    Transfer-Encoding: chunked
+    Connection: keep-alive
+    CF-Ray: a68ec1fb6965ad84-SJC
+    CF-Cache-Status: DYNAMIC
+    Access-Control-Allow-Origin: *
+    Cache-Control: no-store
+    Server: cloudflare
+    X-Worker: cfw
+    access-control-expose-headers: Date, Last-Modified, Link
+    request-context: appId=cid-v1:d6dbd80e-e4de-4b2e-9eb6-df27a28ef243
+    x-api-cdn: azfd
+    x-api-location: centralus/boss-api-isolated-uscn/
+    x-api-version: 3.0
+    x-azure-ref: 20261212T182300Z-r16457b4747jznblhC1BY1w46s0000000ah0000000000nht
+    x-cache: CONFIG_NOCACHE
+    body: {"message":"Invalid passcode","generated":"2026-12-12T18:23:00.493Z","status":401}
+[<function now_str at 0x107ec2fb0>] x 5020 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5029 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5024 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5023 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5022 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5027 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5026 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5011 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5028 DENIED (401) Invalid passcode
+[<function now_str at 0x107ec2fb0>] x 5033 DENIED (401) Invalid passcode
+--- Progress: 30/101 | {'DENIED': 30} | 2.8 codes/min | ETA 25.0 min ---
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:28:16 (code 5031 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:28:16 (code 5030 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:28:16 (code 5021 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:28:16 (code 5034 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:28:16 (code 5036 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:28:16 (code 5035 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:28:16 (code 5037 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:28:16 (code 5032 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:28:16 (code 5039 will be retried).
+[<function now_str at 0x107ec2fb0>] Policy locked for 300s. Pausing all workers until 13:28:16 (code 5038 will be retried).
