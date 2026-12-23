@@ -1,4 +1,6 @@
 # Runtime artifacts
 attempts.jsonl
+final_results.json
+proxies_live.jsonl
 __pycache__/
 *.pyc

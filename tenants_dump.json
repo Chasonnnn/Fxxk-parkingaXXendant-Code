@@ -1,0 +1,483 @@
+{
+ "generated": "2026-12-23T04:41:54.528Z",
+ "server": "centralus/boss-api-isolated-uscn/",
+ "viewpoint": "2026-12-22T20:41:54.528-08:00",
+ "locations": {
+  "item": "k564q1ekn15p9dyg0a57xrm178",
+  "items": {
+   "k564q1ekn15p9dyg0a57xrm178": {
+    "generated": "2026-12-23T04:41:54.528Z",
+    "type": "property",
+    "format": "hoa",
+    "id": "k564q1ekn15p9dyg0a57xrm178",
+    "uuid": "994c4b85-d3a8-4b64-b7d0-028a7ee2813a",
+    "alias": "levity",
+    "name": "Levity Community Association",
+    "address": "wwzxcwr99x0mkch9se673tdmfr",
+    "timezone": "America/Los_Angeles",
+    "url": "https://levity.parkingattendant.com/",
+    "created": "2019-12-03T12:28:38.280-08:00",
+    "updated": "2026-12-22T16:19:15.940-08:00",
+    "cached": "2026-12-23T04:41:52.012Z",
+    "management": "self",
+    "photo": {
+     "generated": "2026-12-23T04:41:54.528Z",
+     "id": "k5nh99g92n5es5tpnk3r74jh9c",
+     "uuid": "996b14a6-0915-4aec-9756-acc78392514b",
+     "title": "header.jpg",
+     "name": "header.jpg",
+     "format": "image/jpeg",
+     "type": "file",
+     "image": true,
+     "length": 313079,
+     "created": "2019-12-09T18:38:42.800Z",
+     "updated": "2019-12-09T18:38:42.800Z",
+     "url": "https://assets.property-content.com/files/996b14a6-0915-4aec-9756-acc78392514b/header.jpg"
+    },
+    "public": {
+     "parking": "https://levity.parkingattendant.com/"
+    },
+    "amenities": {
+     "enabled": false,
+     "parking": true,
+     "items": [
+      "parking"
+     ]
+    },
+    "parking": {
+     "enabled": true,
+     "url": "https://levity.parkingattendant.com/"
+    },
+    "suspicious": {
+     "enabled": true
+    },
+    "media": {
+     "enabled": true,
+     "permits": {
+      "title": "Smart Decals",
+      "fee": 0.0
+     },
+     "type": "smart-decal",
+     "title": "Smart Decal",
+     "format": "smart-decal",
+     "predefined": true
+    },
+    "spaces": {
+     "enabled": true,
+     "permits": true,
+     "predefined": true,
+     "title": "Space"
+    },
+    "units": {
+     "enabled": true,
+     "count": 218,
+     "format": "home",
+     "title": "Home",
+     "predefined": true,
+     "meters": {
+      "enabled": true,
+      "principal": false
+     }
+    },
+    "tenants": {
+     "enabled": true,
+     "type": "home",
+     "format": "home",
+     "title": "Home",
+     "predefined": true,
+     "residents": true,
+     "donotpermit": true,
+     "permittable": {
+      "negative": true,
+      "positive": true
+     },
+     "authentication": 6,
+     "selfservice": {
+      "enabled": true,
+      "auth": false
+     },
+     "tour": {
+      "enabled": false
+     }
+    },
+    "vehicles": {
+     "enabled": true,
+     "permits": true,
+     "predefined": false,
+     "permittable": {
+      "negative": true,
+      "positive": false
+     },
+     "title": "Vehicle",
+     "recognition": {
+      "enabled": true
+     },
+     "presence": {
+      "analysis": false,
+      "installed": false
+     },
+     "external": {
+      "unpermitted": false
+     }
+    },
+    "attendant": {
+     "permits": {
+      "create": true,
+      "title": "Safelist",
+      "selfservice": {
+       "list": false
+      },
+      "list": false
+     },
+     "title": "Safelist",
+     "url": "https://levity.parkingattendant.com/",
+     "qr": "http://api.qrserver.com/v1/create-qr-code/?data=http%3A//qr.parkingboss.com/l/k564q1ekn15p9dyg0a57xrm178%3Fqr&ecc=L&format=svg"
+    },
+    "violations": {
+     "enabled": true,
+     "valid": "2019-12-03T12:28:00.000-08:00/",
+     "reasons": {
+      "items": [
+       "Parked in prohibited space",
+       "No parking zone",
+       "Parked longer than allowed",
+       "Banned vehicle",
+       "Abandoned vehicle",
+       "Resident parked in guest parking",
+       "Parking in drive aprons \u2013 1st time offense (warning)",
+       "Parking in drive aprons \u2013 2nd time offense (TOW)",
+       "Parked without a valid Safelist",
+       "Parked in a Fire Lane - TOW IMMEDIATELY"
+      ],
+      "custom": [
+       "--Parked without valid permit",
+       "Parked in prohibited space",
+       "No parking zone",
+       "Parked longer than allowed",
+       "Banned vehicle",
+       "Abandoned vehicle",
+       "Resident parked in guest parking",
+       "Parking in drive aprons \u2013 1st time offense (warning)",
+       "Parking in drive aprons \u2013 2nd time offense (TOW)",
+       "Parked without a valid Safelist",
+       "Parked in a Fire Lane - TOW IMMEDIATELY"
+      ],
+      "default": true
+     },
+     "photos": {
+      "request": true,
+      "required": 0
+     },
+     "vehicle": {
+      "request": true,
+      "required": true,
+      "infer": {
+       "tenant": {
+        "enabled": true,
+        "continuous": true,
+        "permits": {
+         "period": "P180D",
+         "minimum": 2
+        }
+       }
+      }
+     },
+     "tenant": {
+      "request": true,
+      "required": false
+     },
+     "selfservice": {
+      "enabled": true
+     },
+     "notify": {
+      "sms": false,
+      "email": true,
+      "delay": "PT30M"
+     },
+     "policies": {
+      "issued": {
+       "enabled": true,
+       "count": 0,
+       "items": {}
+      }
+     }
+    },
+    "users": {
+     "fieldagents": true,
+     "patrollers": {
+      "enabled": true,
+      "tenants": true,
+      "temporary": false,
+      "continuous": false
+     }
+    },
+    "send": {
+     "email": true,
+     "sms": true
+    },
+    "reports": {
+     "enabled": true
+    },
+    "passes": {
+     "enabled": true,
+     "required": false
+    },
+    "paid": true,
+    "contact": {
+     "type": "contact",
+     "custom": "",
+     "name": "Levity Community Association"
+    },
+    "enforcement": {
+     "target": {
+      "minimum": 50,
+      "per": "P1W"
+     },
+     "background": {
+      "enabled": false
+     },
+     "units": false
+    },
+    "manager": {
+     "title": "Manager",
+     "url": "https://manager.communityboss.app/properties/k564q1ekn15p9dyg0a57xrm178"
+    },
+    "welcome": {
+     "enabled": false
+    }
+   }
+  }
+ },
+ "tenants": {
+  "type": "home",
+  "title": "Home",
+  "predefined": true,
+  "residents": true,
+  "items": {
+   "59BALLASTPOINT": "59 Ballast Point",
+   "171WAYPOINT": "171 Waypoint",
+   "184WAYPOINT": "184 Waypoint",
+   "155WAYPOINT": "155 Waypoint",
+   "285LODESTAR": "285 Lodestar",
+   "323LODESTAR": "323 Lodestar",
+   "65BALLASTPOINT": "65 Ballast Point",
+   "375TRANSPORT": "375 Transport",
+   "12TRANSPORT": "12 Transport",
+   "105WAYPOINT": "105 Waypoint",
+   "295LODESTAR": "295 Lodestar",
+   "305LODESTAR": "305 Lodestar",
+   "196WAYPOINT": "196 Waypoint",
+   "40BALLASTPOINT": "40 Ballast Point",
+   "138WAYPOINT": "138 Waypoint",
+   "263LODESTAR": "263 Lodestar",
+   "388TRANSPORT": "388 Transport",
+   "4TRANSPORT": "4 Transport",
+   "279LODESTAR": "279 Lodestar",
+   "381TRANSPORT": "381 Transport",
+   "48BALLASTPOINT": "48 Ballast Point",
+   "173WAYPOINT": "173 Waypoint",
+   "229WAYPOINT": "229 Waypoint",
+   "26TRANSPORT": "26 Transport",
+   "403TRANSPORT": "403 Transport",
+   "237WAYPOINT": "237 Waypoint",
+   "426TRANSPORT": "426 Transport",
+   "257LODESTAR": "257 Lodestar",
+   "38BALLASTPOINT": "38 Ballast Point",
+   "313LODESTAR": "313 Lodestar",
+   "28TRANSPORT": "28 Transport",
+   "103WAYPOINT": "103 Waypoint",
+   "MANAGEMENT": "Management",
+   "400TRANSPORT": "400 Transport",
+   "392TRANSPORT": "392 Transport",
+   "123WAYPOINT": "123 Waypoint",
+   "386TRANSPORT": "386 Transport",
+   "192WAYPOINT": "192 Waypoint",
+   "42BALLASTPOINT": "42 Ballast Point",
+   "321LODESTAR": "321 Lodestar",
+   "371TRANSPORT": "371 Transport",
+   "243WAYPOINT": "243 Waypoint",
+   "384TRANSPORT": "384 Transport",
+   "221WAYPOINT": "221 Waypoint",
+   "32TRANSPORT": "32 Transport",
+   "190WAYPOINT": "190 Waypoint",
+   "130WAYPOINT": "130 Waypoint",
+   "253WAYPOINT": "253 Waypoint",
+   "111WAYPOINT": "111 Waypoint",
+   "143WAYPOINT": "143 Waypoint",
+   "84BALLASTPOINT": "84 Ballast Point",
+   "215WAYPOINT": "215 Waypoint",
+   "180WAYPOINT": "180 Waypoint",
+   "273LODESTAR": "273 Lodestar",
+   "86BALLASTPOINT": "86 Ballast Point",
+   "182WAYPOINT": "182 Waypoint",
+   "390TRANSPORT": "390 Transport",
+   "299LODESTAR": "299 Lodestar",
+   "421TRANSPORT": "421 Transport",
+   "76BALLASTPOINT": "76 Ballast Point",
+   "219WAYPOINT": "219 Waypoint",
+   "176WAYPOINT": "176 Waypoint",
+   "417TRANSPORT": "417 Transport",
+   "354TRANSPORT": "354 Transport",
+   "10TRANSPORT": "10 Transport",
+   "145WAYPOINT": "145 Waypoint",
+   "267LODESTAR": "267 Lodestar",
+   "88BALLASTPOINT": "88 Ballast Point",
+   "405TRANSPORT": "405 Transport",
+   "97WAYPOINT": "97 Waypoint",
+   "281LODESTAR": "281 Lodestar",
+   "309LODESTAR": "309 Lodestar",
+   "30TRANSPORT": "30 Transport",
+   "379TRANSPORT": "379 Transport",
+   "411TRANSPORT": "411 Transport",
+   "352TRANSPORT": "352 Transport",
+   "333LODESTAR": "333 Lodestar",
+   "362TRANSPORT": "362 Transport",
+   "365TRANSPORT": "365 Transport",
+   "235WAYPOINT": "235 Waypoint",
+   "8TRANSPORT": "8 Transport",
+   "317LODESTAR": "317 Lodestar",
+   "169WAYPOINT": "169 Waypoint",
+   "147WAYPOINT": "147 Waypoint",
+   "198WAYPOINT": "198 Waypoint",
+   "142WAYPOINT": "142 Waypoint",
+   "16TRANSPORT": "16 Transport",
+   "186WAYPOINT": "186 Waypoint",
+   "241WAYPOINT": "241 Waypoint",
+   "223WAYPOINT": "223 Waypoint",
+   "165WAYPOINT": "165 Waypoint",
+   "119WAYPOINT": "119 Waypoint",
+   "132WAYPOINT": "132 Waypoint",
+   "124WAYPOINT": "124 Waypoint",
+   "22TRANSPORT": "22 Transport",
+   "121WAYPOINT": "121 Waypoint",
+   "277LODESTAR": "277 Lodestar",
+   "415TRANSPORT": "415 Transport",
+   "341LODESTAR": "341 Lodestar",
+   "57BALLASTPOINT": "57 Ballast Point",
+   "337LODESTAR": "337 Lodestar",
+   "291LODESTAR": "291 Lodestar",
+   "99WAYPOINT": "99 Waypoint",
+   "178WAYPOINT": "178 Waypoint",
+   "161WAYPOINT": "161 Waypoint",
+   "346TRANSPORT": "346 Transport",
+   "325LODESTAR": "325 Lodestar",
+   "377TRANSPORT": "377 Transport",
+   "153WAYPOINT": "153 Waypoint",
+   "109WAYPOINT": "109 Waypoint",
+   "6TRANSPORT": "6 Transport",
+   "315LODESTAR": "315 Lodestar",
+   "331LODESTAR": "331 Lodestar",
+   "113WAYPOINT": "113 Waypoint",
+   "283LODESTAR": "283 Lodestar",
+   "394TRANSPORT": "394 Transport",
+   "245WAYPOINT": "245 Waypoint",
+   "430TRANSPORT": "430 Transport",
+   "149WAYPOINT": "149 Waypoint",
+   "422TRANSPORT": "422 Transport",
+   "424TRANSPORT": "424 Transport",
+   "396TRANSPORT": "396 Transport",
+   "46BALLASTPOINT": "46 Ballast Point",
+   "126WAYPOINT": "126 Waypoint",
+   "78BALLASTPOINT": "78 Ballast Point",
+   "94BALLASTPOINT": "94 Ballast Point",
+   "259LODESTAR": "259 Lodestar",
+   "358TRANSPORT": "358 Transport",
+   "271LODESTAR": "271 Lodestar",
+   "364TRANSPORT": "364 Transport",
+   "239WAYPOINT": "239 Waypoint",
+   "210WAYPOINT": "210 Waypoint",
+   "140WAYPOINT": "140 Waypoint",
+   "307LODESTAR": "307 Lodestar",
+   "289LODESTAR": "289 Lodestar",
+   "212WAYPOINT": "212 Waypoint",
+   "80BALLASTPOINT": "80 Ballast Point",
+   "350TRANSPORT": "350 Transport",
+   "136WAYPOINT": "136 Waypoint",
+   "360TRANSPORT": "360 Transport",
+   "297LODESTAR": "297 Lodestar",
+   "71BALLASTPOINT": "71 Ballast Point",
+   "247WAYPOINT": "247 Waypoint",
+   "163WAYPOINT": "163 Waypoint",
+   "214WAYPOINT": "214 Waypoint",
+   "231WAYPOINT": "231 Waypoint",
+   "329LODESTAR": "329 Lodestar",
+   "74BALLASTPOINT": "74 Ballast Point",
+   "233WAYPOINT": "233 Waypoint",
+   "327LODESTAR": "327 Lodestar",
+   "95WAYPOINT": "95 Waypoint",
+   "67BALLASTPOINT": "67 Ballast Point",
+   "2TRANSPORT": "2 Transport",
+   "107WAYPOINT": "107 Waypoint",
+   "151WAYPOINT": "151 Waypoint",
+   "339LODESTAR": "339 Lodestar",
+   "311LODESTAR": "311 Lodestar",
+   "407TRANSPORT": "407 Transport",
+   "18TRANSPORT": "18 Transport",
+   "117WAYPOINT": "117 Waypoint",
+   "413TRANSPORT": "413 Transport",
+   "34TRANSPORT": "34 Transport",
+   "72BALLASTPOINT": "72 Ballast Point",
+   "419TRANSPORT": "419 Transport",
+   "335LODESTAR": "335 Lodestar",
+   "343LODESTAR": "343 Lodestar",
+   "265LODESTAR": "265 Lodestar",
+   "398TRANSPORT": "398 Transport",
+   "208WAYPOINT": "208 Waypoint",
+   "369TRANSPORT": "369 Transport",
+   "53BALLASTPOINT": "53 Ballast Point",
+   "194WAYPOINT": "194 Waypoint",
+   "154WAYPOINT": "154 Waypoint",
+   "63BALLASTPOINT": "63 Ballast Point",
+   "409TRANSPORT": "409 Transport",
+   "167WAYPOINT": "167 Waypoint",
+   "261LODESTAR": "261 Lodestar",
+   "188WAYPOINT": "188 Waypoint",
+   "202WAYPOINT": "202 Waypoint",
+   "269LODESTAR": "269 Lodestar",
+   "61BALLASTPOINT": "61 Ballast Point",
+   "287LODESTAR": "287 Lodestar",
+   "303LODESTAR": "303 Lodestar",
+   "319LODESTAR": "319 Lodestar",
+   "50BALLASTPOINT": "50 Ballast Point",
+   "348TRANSPORT": "348 Transport",
+   "249WAYPOINT": "249 Waypoint",
+   "157WAYPOINT": "157 Waypoint",
+   "51BALLASTPOINT": "51 Ballast Point",
+   "134WAYPOINT": "134 Waypoint",
+   "128WAYPOINT": "128 Waypoint",
+   "367TRANSPORT": "367 Transport",
+   "402TRANSPORT": "402 Transport",
+   "217WAYPOINT": "217 Waypoint",
+   "204WAYPOINT": "204 Waypoint",
+   "159WAYPOINT": "159 Waypoint",
+   "20TRANSPORT": "20 Transport",
+   "255LODESTAR": "255 Lodestar",
+   "200WAYPOINT": "200 Waypoint",
+   "101WAYPOINT": "101 Waypoint",
+   "428TRANSPORT": "428 Transport",
+   "14TRANSPORT": "14 Transport",
+   "275LODESTAR": "275 Lodestar",
+   "293LODESTAR": "293 Lodestar",
+   "82BALLASTPOINT": "82 Ballast Point",
+   "55BALLASTPOINT": "55 Ballast Point",
+   "373TRANSPORT": "373 Transport",
+   "206WAYPOINT": "206 Waypoint",
+   "90BALLASTPOINT": "90 Ballast Point",
+   "115WAYPOINT": "115 Waypoint",
+   "383TRANSPORT": "383 Transport",
+   "92BALLASTPOINT": "92 Ballast Point",
+   "356TRANSPORT": "356 Transport",
+   "251WAYPOINT": "251 Waypoint",
+   "301LODESTAR": "301 Lodestar",
+   "24TRANSPORT": "24 Transport",
+   "345LODESTAR": "345 Lodestar",
+   "227WAYPOINT": "227 Waypoint",
+   "36TRANSPORT": "36 Transport",
+   "225WAYPOINT": "225 Waypoint"
+  }
+ },
+ "units": {
+  "type": "home",
+  "predefined": true
+ }
+}
