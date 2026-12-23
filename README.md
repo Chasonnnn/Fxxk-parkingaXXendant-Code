@@ -1,2 +1,2 @@
 # Fxxk-parkingaXXendant-Code
-simple script for parkingaXXendant website parking code, no more TOWING.
+Internal use script for parking code.
