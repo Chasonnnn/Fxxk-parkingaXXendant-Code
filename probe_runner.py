@@ -52,40 +52,50 @@ def _make_host_aware_connect():
 
     Some free proxies (e.g. Palo Alto panw-backed pools) hang or drop the
     connection when the CONNECT line has no headers; urllib3 sends a bare
-    'CONNECT host:port HTTP/1.0'. We override HTTPSConnection._tunnel to
-    include Host + Proxy-Connection, which those proxies require. Direct
-    connections are untouched (no proxy -> no tunnel).
+    'CONNECT host:port HTTP/1.0'. We wrap set_tunnel to inject Host +
+    Proxy-Connection into the tunnel headers, which those proxies require.
+    Direct connections are untouched (no proxy -> no tunnel).
+
+    Works with both urllib3 v1 (proxy_headers attr) and v2 (_tunnel_headers
+    dict populated via set_tunnel).
     """
-    orig_tunnel = urllib3.connection.HTTPSConnection._tunnel
+    orig_set_tunnel = urllib3.connection.HTTPSConnection.set_tunnel
 
-    def tunnel(self):
-        # urllib3's _tunnel sends: CONNECT host:port HTTP/1.0\r\n\r\n plus
-        # self.proxy_headers. Inject Host when missing.
-        if not getattr(self, "proxy_is_host", False):
-            return orig_tunnel(self)
-        headers = dict(self.proxy_headers or {})
-        headers.setdefault("Host", self._proxy_host)
-        headers.setdefault("Proxy-Connection", "keep-alive")
-        req = b"CONNECT %s HTTP/1.1\r\n" % self._proxy_host.encode("ascii")
-        for k, v in headers.items():
-            req += b"%s: %s\r\n" % (k.encode("latin-1"), str(v).encode("latin-1"))
-        req += b"\r\n"
-        self.send(req)
-        response = b""
-        while b"\r\n\r\n" not in response:
-            dat = self.sock.recv(4096)
-            if not dat:
-                raise OSError("Server disconnect: proxy closed during CONNECT")
-            response += dat
-        status_line = response.split(b"\r\n", 1)[0].decode("latin-1", "replace")
+    def set_tunnel(self, *args, **kwargs):
+        # Inject Host + Proxy-Connection into the tunnel headers.
+        # urllib3 v2: set_tunnel(host, port, headers, scheme) -> stores in
+        # self._tunnel_headers. urllib3 v1: same signature, stores in
+        # self.proxy_headers. Handle both by patching after the call.
+        result = orig_set_tunnel(self, *args, **kwargs)
+        host = args[0] if args else kwargs.get("host")
+        if host is None:
+            return result
+        # Build the header value these proxies want.
         try:
-            code = int(status_line.split()[1])
-        except (IndexError, ValueError):
-            raise OSError("Bad CONNECT reply from proxy: %r" % status_line)
-        if code != 200:
-            raise OSError("Proxy refused CONNECT: %s" % status_line)
+            port = args[1] if len(args) > 1 else kwargs.get("port")
+        except (IndexError, TypeError):
+            port = None
+        if port is None:
+            port = 443
+        host_header = "%s:%d" % (host, port)
+        # urllib3 v2 stores in _tunnel_headers (a dict); v1 in proxy_headers.
+        for attr in ("_tunnel_headers", "proxy_headers"):
+            hdrs = getattr(self, attr, None)
+            if hdrs is None:
+                continue
+            if isinstance(hdrs, dict):
+                hdrs.setdefault("Host", host_header)
+                hdrs.setdefault("Proxy-Connection", "keep-alive")
+            else:
+                # HTTPHeaderDict or similar mapping
+                try:
+                    hdrs.setdefault("Host", host_header)
+                    hdrs.setdefault("Proxy-Connection", "keep-alive")
+                except Exception:
+                    pass
+        return result
 
-    urllib3.connection.HTTPSConnection._tunnel = tunnel
+    urllib3.connection.HTTPSConnection.set_tunnel = set_tunnel
 
 
 _make_host_aware_connect()
