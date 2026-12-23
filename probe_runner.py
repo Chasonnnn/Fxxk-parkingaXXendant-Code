@@ -576,7 +576,12 @@ def run_probe_sweep(targets, codes, args):
             print(f"Checkpoint already contains a MATCH for {t['name']} "
                   f"(code {matches[t['name']]}).")
 
-    tasks = [(t, c) for t in targets for c in codes
+    # Interleave round-robin across tenants (code-major), NOT target-major. If
+    # all of one tenant's tasks were queued first, every worker would grab them
+    # and a single tenant's 5m account lock would park the entire sweep. With
+    # code-major order the workers spread over all tenants, so a lock only parks
+    # that tenant's share while the others keep running.
+    tasks = [(t, c) for c in codes for t in targets
              if (t["name"], c) not in done]
     skipped = len(targets) * len(codes) - len(tasks)
     if skipped:
