@@ -62,8 +62,8 @@ ISSUE_URL = "https://api.propertyboss.io/v1/permits/temporary"
 DEFAULTS = {
     "workers": 10,
     "interval": 0.0,        # global minimum seconds between request starts (0 = off)
-    "start": 5000,          # inclusive code range
-    "end": 5100,            # inclusive
+    "start": 0,             # inclusive code range
+    "end": 9999,            # inclusive
     "timeout": 12,
 }
 MAX_RETRIES = 5             # network / 5xx / 429 retries per code
