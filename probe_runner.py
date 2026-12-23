@@ -44,6 +44,53 @@ from urllib.parse import urlparse
 
 import requests
 
+import urllib3.connection
+
+
+def _make_host_aware_connect():
+    """Patch urllib3 so CONNECT requests carry a Host header.
+
+    Some free proxies (e.g. Palo Alto panw-backed pools) hang or drop the
+    connection when the CONNECT line has no headers; urllib3 sends a bare
+    'CONNECT host:port HTTP/1.0'. We override HTTPSConnection._tunnel to
+    include Host + Proxy-Connection, which those proxies require. Direct
+    connections are untouched (no proxy -> no tunnel).
+    """
+    orig_tunnel = urllib3.connection.HTTPSConnection._tunnel
+
+    def tunnel(self):
+        # urllib3's _tunnel sends: CONNECT host:port HTTP/1.0\r\n\r\n plus
+        # self.proxy_headers. Inject Host when missing.
+        if not getattr(self, "proxy_is_host", False):
+            return orig_tunnel(self)
+        headers = dict(self.proxy_headers or {})
+        headers.setdefault("Host", self._proxy_host)
+        headers.setdefault("Proxy-Connection", "keep-alive")
+        req = b"CONNECT %s HTTP/1.1\r\n" % self._proxy_host.encode("ascii")
+        for k, v in headers.items():
+            req += b"%s: %s\r\n" % (k.encode("latin-1"), str(v).encode("latin-1"))
+        req += b"\r\n"
+        self.send(req)
+        response = b""
+        while b"\r\n\r\n" not in response:
+            dat = self.sock.recv(4096)
+            if not dat:
+                raise OSError("Server disconnect: proxy closed during CONNECT")
+            response += dat
+        status_line = response.split(b"\r\n", 1)[0].decode("latin-1", "replace")
+        try:
+            code = int(status_line.split()[1])
+        except (IndexError, ValueError):
+            raise OSError("Bad CONNECT reply from proxy: %r" % status_line)
+        if code != 200:
+            raise OSError("Proxy refused CONNECT: %s" % status_line)
+
+    urllib3.connection.HTTPSConnection._tunnel = tunnel
+
+
+_make_host_aware_connect()
+
+
 # ================= Configuration Area =================
 # Target tenants: tenant keys as registered in the location (see tenants_dump.json).
 # Display names are for logs only. Add/remove targets here.
