@@ -33,13 +33,13 @@ assert done == {("384 Transport", "5001"), ("126 Waypoint", "5003")}, done
 assert matches == {"126 Waypoint": "5003"}, matches
 print("checkpoint OK")
 
-# 3. lock waiting
-bf.LOCK_UNTIL = time.monotonic() + 1.5
+# 3. lock waiting (per-tenant deadline)
+bf.TENANT_LOCK_UNTIL["T"] = time.monotonic() + 1.5
 t0 = time.monotonic()
-bf.wait_if_locked()
+bf.wait_if_locked("T")
 assert 1.3 < time.monotonic() - t0 < 2.5, time.monotonic() - t0
-bf.LOCK_UNTIL = 0
-bf.wait_if_locked()
+bf.TENANT_LOCK_UNTIL.clear()
+bf.wait_if_locked("T")
 print("lock wait OK")
 
 # 4. pacing
@@ -59,6 +59,7 @@ assert picks == ["http://a:1", "http://b:2", "http://c:3",
 print("round-robin OK")
 
 # 4c. lock kind detection
+assert bf.lock_kind('{"message":"Account is locked for 5 minutes after too many failed login attempts"}') == "account"
 assert bf.lock_kind('{"message":"Policy is locked for 5 minutes after too many failed passcode attempts"}') == "policy"
 assert bf.lock_kind('{"message":"Passcode attempts from this IP are locked for 24 hours"}') == "ip"
 assert bf.lock_kind('{"message":"Invalid passcode"}') is None
@@ -79,11 +80,13 @@ picks = [bf.pick_proxy("TENANT-Y") for _ in range(3)]
 assert picks == ["http://a:1", "http://b:2", "http://c:3"], picks
 print("exit-IP ban OK")
 
-# 5. retry-after parsing (24h is the known lock duration on this path)
-assert bf.lock_seconds_from({"Retry-After": "45"}) == bf.LOCK_24H  # never below 24h
-assert bf.lock_seconds_from({"Retry-After": "90000"}) == 90000
-assert bf.lock_seconds_from({}) == bf.LOCK_24H
-print("retry-after OK")
+# 5. lock duration parsing: message first, then Retry-After, then defaults
+assert bf.lock_seconds("Account is locked for 5 minutes after too many failed login attempts", {}, "account") == 300
+assert bf.lock_seconds("Passcode attempts from this IP are locked for 24 hours", {}, "ip") == 86400
+assert bf.lock_seconds("no duration here", {"Retry-After": "90"}, "policy") == 90
+assert bf.lock_seconds("no duration here", {}, "account") == bf.ACCOUNT_LOCK_FALLBACK
+assert bf.lock_seconds("no duration here", {}, "ip") == bf.LOCK_24H
+print("lock seconds OK")
 
 os.remove(bf.ATTEMPTS_LOG)
 print("ALL OFFLINE TESTS PASS")
