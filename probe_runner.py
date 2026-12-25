@@ -157,6 +157,12 @@ def get_session():
                            "AppleWebKit/537.36 (KHTML, like Gecko) "
                            "Chrome/126.0.0.0 Safari/537.36"),
             "Accept": "application/json, text/plain, */*",
+            # Exact Chrome 126 strings: a Chrome UA that sends urllib3's
+            # default "gzip, deflate" is a fingerprint mismatch. Requires
+            # brotlicffi + the zstd package in the venv, or br/zstd bodies
+            # arrive undecoded (r.json() then fails and MATCH misreads).
+            "Accept-Encoding": "gzip, deflate, br, zstd",
+            "Accept-Language": "en-US,en;q=0.9",
             "Origin": "https://www.propertyboss.io",
             "Referer": "https://www.propertyboss.io/",
         })
