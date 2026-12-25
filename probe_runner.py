@@ -107,8 +107,15 @@ _make_host_aware_connect()
 TARGETS = [
     {"name": "126 Waypoint",   "tenant": "126WAYPOINT"},
     {"name": "212 Waypoint",   "tenant": "212WAYPOINT"},
+    {"name": "111 Waypoint",   "tenant": "111WAYPOINT"},
     {"name": "365 Transport",  "tenant": "365TRANSPORT"},
-    {"name": "381 Transport",  "tenant": "381TRANSPORT"},
+    {"name": "405 Transport",  "tenant": "405TRANSPORT"},
+    {"name": "311 Lodestar",   "tenant": "311LODESTAR"},
+    {"name": "289 Lodestar",   "tenant": "289LODESTAR"},
+    {"name": "267 Lodestar",   "tenant": "267LODESTAR"},
+    {"name": "53 Ballast Point",  "tenant": "53BALLASTPOINT"},
+    {"name": "57 Ballast Point",  "tenant": "57BALLASTPOINT"},
+    # 378 is not in the registry (Transport runs 360-400 even-only-ish; no 378).
     # {"name": "281 Lodestar", "tenant": "281LODESTAR"},
 ]
 
@@ -560,8 +567,15 @@ def validate_code(target, code, args):
             time.sleep(1)
             continue
 
-        # verdict == "match": stage 2, issue the permit.
+        # verdict == "match": stage 1 confirmed the code. Stage 2 (optional)
+        # issues the permit; --no-stage-2 skips it so nothing gets booked.
         handle_proxy_success(proxy)
+        if args.no_stage_2:
+            print(f"[{now_str()}] MATCH {target['name']} code {code} "
+                  f"(stage 1 confirmed, token={token[:16]}...)")
+            return {"target": target["name"], "code": code, "outcome": "MATCH",
+                    "status": 200, "token": token, "issue": {"skipped": True},
+                    "message": "code valid (stage 1 only; permit not issued)"}
         issue = issue_permit(target, code, token, proxy, args)
         variant = issue.get("variant")
         if issue["issued"]:
@@ -647,7 +661,8 @@ def run_probe_sweep(targets, codes, args):
 
     print(f"Starting run: {len(targets)} target(s), {len(tasks)} code(s) to check, "
           f"{args.workers} workers, {len(PROXY_LIST)} proxies, "
-          f"stop-on-match: {'yes' if args.stop_on_match else 'no (scan all targets)'}")
+          f"stop-on-match: {'yes' if args.stop_on_match else 'no (scan all targets)'}, "
+          f"stage 2: {'off' if args.no_stage_2 else 'on'}")
     START_MONO = time.monotonic()
     LAST_METRICS = time.monotonic()
 
@@ -744,6 +759,9 @@ def parse_args():
     parser.add_argument("--stop-on-match", action="store_true",
                         help="halt the whole run after the first MATCH "
                              "(default: scan every target, record each match)")
+    parser.add_argument("--no-stage-2", action="store_true",
+                        help="stop at stage 1: a 200+token response is the final verdict; "
+                             "never call permits/temporary, so no slots get booked")
     parser.add_argument("--proxy-file",
                         help="load proxies from a file (one http://ip:port per line); "
                              "a sibling .json with exit_ip data is used when present")
