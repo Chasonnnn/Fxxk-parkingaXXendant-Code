@@ -1,0 +1,4 @@
+# DataImpulse Plan 1 — US rotating residential gateway (5 GB).
+# One URL: the gateway rotates the exit IP per TCP connection. The runner
+# sends Connection: close so every attempt gets a fresh IP.
+http://4aff0b7dd5d9b6e8ae5c__cr.us:609d3f982479067f@gw.dataimpulse.com:823

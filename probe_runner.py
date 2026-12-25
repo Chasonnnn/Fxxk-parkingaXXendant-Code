@@ -322,6 +322,19 @@ def wait_for_slot(interval):
         time.sleep(delay)
 
 
+# Rotating gateways: one URL, new exit IP per TCP connection. They need
+# Connection: close (fresh connection = fresh exit IP) and must never be
+# removed after errors or banned as a unit on an IP lock.
+GATEWAY_HOSTS = {"gw.dataimpulse.com"}
+
+
+def is_gateway(proxy):
+    if not proxy:
+        return False
+    host = urlparse(proxy if "//" in proxy else f"//{proxy}").hostname
+    return host in GATEWAY_HOSTS
+
+
 def exit_ip_of(proxy):
     if not proxy:
         return "direct"
@@ -378,13 +391,18 @@ def wait_for_pool(tenant):
 
 
 def handle_proxy_failure(proxy):
-    """Cooldown a proxy after a network error; remove it after repeated ones."""
+    """Cooldown a proxy after a network error; remove it after repeated ones.
+    A rotating gateway is never removed and rests only briefly: the next
+    attempt opens a fresh connection and gets a new exit IP anyway."""
     if not proxy:
         return
+    rest = 30 if is_gateway(proxy) else PROXY_COOLDOWN
     with GUARD:
         PROXY_ERRORS[proxy] = PROXY_ERRORS.get(proxy, 0) + 1
-        PROXY_COOL_DOWN[proxy] = time.monotonic() + PROXY_COOLDOWN
-        if PROXY_ERRORS[proxy] >= PROXY_DISABLE_AFTER and proxy in PROXY_LIST:
+        PROXY_COOL_DOWN[proxy] = time.monotonic() + rest
+        if (not is_gateway(proxy)
+                and PROXY_ERRORS[proxy] >= PROXY_DISABLE_AFTER
+                and proxy in PROXY_LIST):
             print(f"[{now_str()}] Proxy {proxy} failed {PROXY_ERRORS[proxy]}x. "
                   f"Removing it. {len(PROXY_LIST) - 1} proxies left.")
             PROXY_LIST.remove(proxy)
@@ -413,10 +431,12 @@ def exchange_code(target, code, proxy, args):
     'match' / 'denied' / 'locked' / 'rate' / 'unexpected' / 'error'."""
     payload = build_exchange_payload(target, code)
     req_proxies = {"http": proxy, "https": proxy} if proxy else None
+    req_headers = {"Connection": "close"} if is_gateway(proxy) else None
     started = time.monotonic()
     try:
         response = get_session().post(EXCHANGE_URL, data=payload,
-                                      proxies=req_proxies, timeout=args.timeout)
+                                      proxies=req_proxies, headers=req_headers,
+                                      timeout=args.timeout)
     except requests.RequestException as exc:
         return "error", None, str(exc), 0
     latency_ms = int((time.monotonic() - started) * 1000)
@@ -460,10 +480,12 @@ def issue_permit(target, code, token, proxy, args):
     for variant in ("A", "B", "C"):
         payload = build_issue_payload(target, code, token, variant)
         req_proxies = {"http": proxy, "https": proxy} if proxy else None
+        req_headers = {"Connection": "close"} if is_gateway(proxy) else None
         started = time.monotonic()
         try:
             response = get_session().post(ISSUE_URL, data=payload,
-                                          proxies=req_proxies, timeout=args.timeout)
+                                          proxies=req_proxies, headers=req_headers,
+                                          timeout=args.timeout)
         except requests.RequestException as exc:
             results.append({"variant": variant, "error": str(exc)})
             continue
@@ -526,7 +548,9 @@ def validate_code(target, code, args):
         if verdict == "locked":
             kind, secs = message  # lock_kind() + lock_seconds() results
             if kind == "ip":
-                if proxy is not None:
+                if is_gateway(proxy):
+                    pass  # rotation hands out a fresh exit IP on the retry
+                elif proxy is not None:
                     ban_exit_ip(proxy, target["tenant"], secs)
                 else:
                     # Direct connection locked for this tenant: retry hourly
