@@ -723,10 +723,12 @@ def run_probe_sweep(targets, codes, args):
              if (t["name"], c) not in done]
     skipped = len(targets) * len(codes) - len(tasks)
     if skipped:
-        print(f"Resuming: skipping {skipped} codes with a final verdict in "
-              f"{ATTEMPTS_LOG}. ({len(tasks)} left.) Use --fresh to re-check.")
+        print(f"Resuming: skipping {skipped} (tenant, code) pairs with a final "
+              f"verdict in {ATTEMPTS_LOG}. ({len(tasks)} left.) "
+              f"Use --fresh to re-check.")
 
-    print(f"Starting run: {len(targets)} target(s), {len(tasks)} code(s) to check, "
+    print(f"Starting run: {len(targets)} target(s), {len(tasks)} (tenant, code) "
+          f"pairs to check, "
           f"{args.workers} workers, {len(PROXY_LIST)} proxies, "
           f"stop-on-match: {'yes' if args.stop_on_match else 'no (scan all targets)'}, "
           f"stage 2: {'off' if args.no_stage_2 else 'on'}")
