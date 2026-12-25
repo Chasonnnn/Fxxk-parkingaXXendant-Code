@@ -853,11 +853,36 @@ def parse_args():
     parser.add_argument("--proxy-file",
                         help="load proxies from a file (one http://ip:port per line); "
                              "a sibling .json with exit_ip data is used when present")
+    parser.add_argument("--targets",
+                        help="comma-separated tenant keys (e.g. 384TRANSPORT); "
+                             "defaults to the full TARGETS list. Keys not in TARGETS "
+                             "are accepted and used as-is")
+    parser.add_argument("--checkpoint",
+                        help="path to the attempts jsonl (default: attempts.jsonl); "
+                             "use a separate file for validation runs")
     return parser.parse_args()
 
 
 if __name__ == "__main__":
     args = parse_args()
+    if args.checkpoint:
+        ATTEMPTS_LOG = args.checkpoint
+        if FINAL_RESULTS == "final_results.json":
+            FINAL_RESULTS = os.path.splitext(ATTEMPTS_LOG)[0] + "_results.json"
+    if args.targets:
+        by_key = {t["tenant"]: t for t in TARGETS}
+        targets = []
+        for key in (k.strip() for k in args.targets.split(",")):
+            if not key:
+                continue
+            targets.append(by_key.get(key, {"name": key, "tenant": key}))
+        if not targets:
+            sys.exit(f"--targets {args.targets!r} listed no tenants")
+        unknown = [t["tenant"] for t in targets if t["tenant"] not in by_key]
+        if unknown:
+            print(f"Warning: {', '.join(unknown)} not in TARGETS; using as-is.")
+    else:
+        targets = TARGETS
     if args.no_proxy:
         PROXY_LIST.clear()
     elif args.proxy_file:
@@ -868,4 +893,4 @@ if __name__ == "__main__":
     if args.end < args.start:
         sys.exit("--end must be >= --start")
     codes = [f"{i:04d}" for i in range(args.start, args.end + 1)]
-    run_probe_sweep(targets=TARGETS, codes=codes, args=args)
+    run_probe_sweep(targets=targets, codes=codes, args=args)
