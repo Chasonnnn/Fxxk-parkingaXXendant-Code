@@ -123,5 +123,32 @@ bf.maybe_metrics(10, 100, 90)  # due via count%10; must render without raising
 assert bf.PREV_METRIC[1] == 10
 print("speed metrics OK")
 
+# 8. validate_code retry counter: network errors must bump RETRY_COUNT in the
+#    module namespace. A missing `global` once raised UnboundLocalError inside
+#    validate_code, which the collector caught as a crash and dropped the pair
+#    from the run (it was only recovered on the next resume).
+class _Args:
+    interval = 0
+    timeout = 5
+    no_stage_2 = True
+    verbose = False
+
+_saved_list = list(bf.PROXY_LIST)
+bf.PROXY_LIST[:] = []  # direct connection: no proxy cooldown side effects
+bf.RETRY_COUNT = 0
+_verdicts = iter([("error", None, "test net failure", 0),
+                  ("error", None, "test net failure", 0),
+                  ("denied", None, "Invalid passcode", 0)])
+_real_exchange = bf.exchange_code
+bf.exchange_code = lambda target, code, proxy, args: next(_verdicts)
+try:
+    result = bf.validate_code({"tenant": "T", "name": "T"}, "0001", _Args())
+finally:
+    bf.exchange_code = _real_exchange
+    bf.PROXY_LIST[:] = _saved_list
+assert result is not None and result["outcome"] == "DENIED", result
+assert bf.RETRY_COUNT == 2, bf.RETRY_COUNT
+print("validate_code retry counter OK")
+
 os.remove(bf.ATTEMPTS_LOG)
 print("ALL OFFLINE TESTS PASS")

@@ -516,6 +516,7 @@ def issue_permit(target, code, token, proxy, args):
 def validate_code(target, code, args):
     """Try one code through both stages. Returns a final verdict dict, or None
     if the run was stopped."""
+    global RETRY_COUNT
     net_retries = 0
     lock_rounds = 0
 
