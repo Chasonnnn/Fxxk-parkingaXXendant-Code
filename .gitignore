@@ -3,5 +3,6 @@ attempts.jsonl
 final_results.json
 proxies_live.jsonl
 sweep.log
+sweep.pid
 __pycache__/
 *.pyc

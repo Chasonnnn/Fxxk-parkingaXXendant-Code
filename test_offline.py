@@ -102,5 +102,24 @@ assert _hdrs.get("Proxy-Connection") == "keep-alive", _hdrs
 tunnel_fix.apply()  # idempotent: second call must be a no-op
 print("tunnel fix OK")
 
+# 7. speed metrics: wait accounting, latency window, metrics beat renders.
+bf.note_wait("lock", 2.0)
+bf.note_wait("req", 3.0)
+bf.note_wait("pool", -1.0)  # negative is ignored
+# T_LOCK already holds ~1.5s from the lock-wait test above.
+assert bf.T_REQ == 3.0 and bf.T_POOL == 0.0, (bf.T_REQ, bf.T_POOL)
+assert bf.T_LOCK >= 3.4, bf.T_LOCK
+bf.LATENCIES.clear()
+bf.LATENCIES.extend([100, 200, 300, 400])
+bf.WORKER_COUNT = 4
+bf.INFLIGHT = 2
+bf.RETRY_COUNT = 1
+bf.LOCK_N["T"] += 1
+bf.FINAL_COUNT = 10
+bf.PREV_METRIC = (time.monotonic() - 10, 5)
+bf.maybe_metrics(10, 100, 90)  # due via count%10; must render without raising
+assert bf.PREV_METRIC[1] == 10
+print("speed metrics OK")
+
 os.remove(bf.ATTEMPTS_LOG)
 print("ALL OFFLINE TESTS PASS")
