@@ -731,7 +731,7 @@ def run_probe_sweep(targets, codes, args):
     print(f"Starting run: {len(targets)} target(s), {len(tasks)} (tenant, code) "
           f"pairs to check, "
           f"{args.workers} workers, {len(PROXY_LIST)} proxies, "
-          f"stop-on-match: {'yes' if args.stop_on_match else 'no (scan all targets)'}, "
+          f"stop-on-match: {'yes' if args.stop_on_match else 'no (scan all targets; stops once every target has matched)'}, "
           f"stage 2: {'off' if args.no_stage_2 else 'on'}")
     START_MONO = time.monotonic()
     LAST_METRICS = time.monotonic()
@@ -751,15 +751,30 @@ def run_probe_sweep(targets, codes, args):
             if result is None:
                 continue
 
+            stop_now = False
             with GUARD:
                 STATS[result["outcome"]] += 1
                 FINAL_COUNT += 1
                 count = FINAL_COUNT
                 if result["outcome"] == "MATCH":
                     MATCHES[result["target"]] = result["code"]
-                if result["outcome"] == "MATCH" and args.stop_on_match:
-                    STOP.set()
-                    executor.shutdown(wait=False, cancel_futures=True)
+                    # Scan all targets, but stop as soon as every target has a
+                    # code — scanning the remaining codes can no longer find
+                    # anything new. (--stop-on-match keeps its first-match
+                    # behavior and takes precedence.)
+                    if not STOP.is_set() and (
+                            args.stop_on_match
+                            or all(t["name"] in MATCHES for t in targets)):
+                        STOP.set()
+                        if not args.stop_on_match:
+                            print(f"=== ALL {len(targets)} TARGETS MATCHED — "
+                                  f"stopping sweep ===")
+                        executor.shutdown(wait=False, cancel_futures=True)
+                        # Leave the loop now: as_completed() blocks forever on
+                        # futures that shutdown() cancelled — they never reach
+                        # a worker, so its waiter is never woken. In-flight
+                        # requests still finish during executor cleanup.
+                        stop_now = True
 
             if result["outcome"] != "MATCH":
                 icon = {"DENIED": "x", "ERROR": "!", "UNEXPECTED": "?",
@@ -769,6 +784,14 @@ def run_probe_sweep(targets, codes, args):
                       f"[{result['target']}]")
 
             maybe_metrics(count, len(tasks), len(tasks) - count)
+
+            if stop_now:
+                # Stop consuming now. as_completed() would otherwise block
+                # forever on the futures shutdown() cancelled (a cancelled
+                # future never reaches a worker, so its waiter is never
+                # notified). In-flight requests still finish during the
+                # executor cleanup below and log themselves to the checkpoint.
+                break
 
     elapsed = time.monotonic() - START_MONO
     print(f"\nDone in {elapsed:.1f}s. Final stats: {dict(STATS)}")

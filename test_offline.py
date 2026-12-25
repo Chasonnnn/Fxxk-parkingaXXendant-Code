@@ -150,5 +150,52 @@ assert result is not None and result["outcome"] == "DENIED", result
 assert bf.RETRY_COUNT == 2, bf.RETRY_COUNT
 print("validate_code retry counter OK")
 
+# 9. all-matched stop: the sweep scans all targets, but as soon as every
+#    target has a MATCH it must stop instead of burning the rest of the
+#    code range. (--stop-on-match keeps first-match behavior.)
+class _SweepArgs:
+    interval = 0
+    timeout = 5
+    verbose = False
+    fresh = True
+    stop_on_match = False
+    no_stage_2 = True
+    no_proxy = True
+    proxy_file = None
+    start = 0
+    end = 9
+    workers = 2
+
+_targets9 = [{"name": "T1", "tenant": "T1"}, {"name": "T2", "tenant": "T2"}]
+_seen9 = []
+
+def _fake_validate(target, code, args):
+    _seen9.append((target["name"], code))
+    time.sleep(0.05)  # let the collector process results as they land
+    return {"target": target["name"], "code": code, "outcome": "MATCH",
+            "message": "test", "status": 200}
+
+_real_validate9 = bf.validate_code
+bf.validate_code = _fake_validate
+bf.FINAL_RESULTS = os.path.join(os.environ.get("TMPDIR", "/tmp"),
+                                "results_test.json")
+try:
+    bf.STOP.clear()
+    bf.MATCHES.clear()
+    for _k in list(bf.STATS):
+        bf.STATS[_k] = 0
+    bf.FINAL_COUNT = 0
+    bf.run_probe_sweep(targets=_targets9,
+                       codes=[f"{i:04d}" for i in range(10)],
+                       args=_SweepArgs())
+    assert bf.STOP.is_set(), "sweep must stop once every target matched"
+    assert set(bf.MATCHES) == {"T1", "T2"}, bf.MATCHES
+    assert bf.STATS["MATCH"] >= 2, bf.STATS
+    assert len(_seen9) < 20, f"no early stop: ran {len(_seen9)} of 20 tasks"
+finally:
+    bf.validate_code = _real_validate9
+os.remove(bf.FINAL_RESULTS)
+print("all-matched stop OK")
+
 os.remove(bf.ATTEMPTS_LOG)
 print("ALL OFFLINE TESTS PASS")
