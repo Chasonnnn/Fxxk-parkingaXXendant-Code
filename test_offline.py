@@ -23,6 +23,8 @@ with open(bf.ATTEMPTS_LOG, "w") as fh:
                          "outcome": "DENIED", "final": True}) + "\n")
     fh.write(json.dumps({"stage": "exchange", "target": "384 Transport", "code": "5002",
                          "outcome": "LOCKED", "final": False}) + "\n")
+    fh.write(json.dumps({"stage": "exchange", "target": "384 Transport", "code": "5004",
+                         "outcome": "ERROR", "final": False}) + "\n")
     fh.write("not json\n")
     fh.write(json.dumps({"stage": "exchange", "target": "126 Waypoint", "code": "5003",
                          "outcome": "MATCH", "final": True}) + "\n")

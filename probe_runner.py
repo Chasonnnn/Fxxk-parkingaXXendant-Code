@@ -539,7 +539,9 @@ def validate_code(target, code, args):
             log_attempt({
                 "ts": now_str(), "stage": "exchange", "target": target["name"],
                 "code": code, "proxy": proxy, "outcome": "ERROR", "error": message,
-                "final": net_retries > MAX_RETRIES,
+                # Never final: a network failure is not a verdict, so resume
+                # re-checks the pair instead of silently skipping it.
+                "final": False,
             })
             if net_retries > MAX_RETRIES:
                 return {"target": target["name"], "code": code, "outcome": "ERROR",
