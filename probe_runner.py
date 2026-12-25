@@ -44,61 +44,7 @@ from urllib.parse import urlparse
 
 import requests
 
-import urllib3.connection
-
-
-def _make_host_aware_connect():
-    """Patch urllib3 so CONNECT requests carry a Host header.
-
-    Some free proxies (e.g. Palo Alto panw-backed pools) hang or drop the
-    connection when the CONNECT line has no headers; urllib3 sends a bare
-    'CONNECT host:port HTTP/1.0'. We wrap set_tunnel to inject Host +
-    Proxy-Connection into the tunnel headers, which those proxies require.
-    Direct connections are untouched (no proxy -> no tunnel).
-
-    Works with both urllib3 v1 (proxy_headers attr) and v2 (_tunnel_headers
-    dict populated via set_tunnel).
-    """
-    orig_set_tunnel = urllib3.connection.HTTPSConnection.set_tunnel
-
-    def set_tunnel(self, *args, **kwargs):
-        # Inject Host + Proxy-Connection into the tunnel headers.
-        # urllib3 v2: set_tunnel(host, port, headers, scheme) -> stores in
-        # self._tunnel_headers. urllib3 v1: same signature, stores in
-        # self.proxy_headers. Handle both by patching after the call.
-        result = orig_set_tunnel(self, *args, **kwargs)
-        host = args[0] if args else kwargs.get("host")
-        if host is None:
-            return result
-        # Build the header value these proxies want.
-        try:
-            port = args[1] if len(args) > 1 else kwargs.get("port")
-        except (IndexError, TypeError):
-            port = None
-        if port is None:
-            port = 443
-        host_header = "%s:%d" % (host, port)
-        # urllib3 v2 stores in _tunnel_headers (a dict); v1 in proxy_headers.
-        for attr in ("_tunnel_headers", "proxy_headers"):
-            hdrs = getattr(self, attr, None)
-            if hdrs is None:
-                continue
-            if isinstance(hdrs, dict):
-                hdrs.setdefault("Host", host_header)
-                hdrs.setdefault("Proxy-Connection", "keep-alive")
-            else:
-                # HTTPHeaderDict or similar mapping
-                try:
-                    hdrs.setdefault("Host", host_header)
-                    hdrs.setdefault("Proxy-Connection", "keep-alive")
-                except Exception:
-                    pass
-        return result
-
-    urllib3.connection.HTTPSConnection.set_tunnel = set_tunnel
-
-
-_make_host_aware_connect()
+import tunnel_fix  # noqa: F401 -- applies the urllib3 CONNECT-tunnel Host fix
 
 
 # ================= Configuration Area =================

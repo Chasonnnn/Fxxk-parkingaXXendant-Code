@@ -88,5 +88,19 @@ assert bf.lock_seconds("no duration here", {}, "account") == bf.ACCOUNT_LOCK_FAL
 assert bf.lock_seconds("no duration here", {}, "ip") == bf.LOCK_24H
 print("lock seconds OK")
 
+# 6. tunnel fix: CONNECT tunnels carry Host + Proxy-Connection.
+#    Proxy-Connection is the real assertion: urllib3 2.6.x (mini) sends no
+#    CONNECT headers at all; 2.8.x sends Host itself but never
+#    Proxy-Connection, so only the patch produces both.
+import tunnel_fix
+import urllib3.connection as u3
+_conn = u3.HTTPSConnection("example.com")
+_conn.set_tunnel("tunnel.example.com", 843)
+_hdrs = getattr(_conn, "_tunnel_headers", None) or getattr(_conn, "proxy_headers", None) or {}
+assert _hdrs.get("Host") == "tunnel.example.com:843", _hdrs
+assert _hdrs.get("Proxy-Connection") == "keep-alive", _hdrs
+tunnel_fix.apply()  # idempotent: second call must be a no-op
+print("tunnel fix OK")
+
 os.remove(bf.ATTEMPTS_LOG)
 print("ALL OFFLINE TESTS PASS")
