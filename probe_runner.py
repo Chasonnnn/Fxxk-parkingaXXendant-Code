@@ -115,7 +115,6 @@ TARGETS = [
     {"name": "267 Lodestar",   "tenant": "267LODESTAR"},
     {"name": "53 Ballast Point",  "tenant": "53BALLASTPOINT"},
     {"name": "57 Ballast Point",  "tenant": "57BALLASTPOINT"},
-    # 378 is not in the registry (Transport runs 360-400 even-only-ish; no 378).
     # {"name": "281 Lodestar", "tenant": "281LODESTAR"},
 ]
 
