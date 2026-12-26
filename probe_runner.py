@@ -721,6 +721,12 @@ def run_probe_sweep(targets, codes, args):
             print(f"Checkpoint already contains a MATCH for {t['name']} "
                   f"(code {matches[t['name']]}).")
 
+    # A tenant holds exactly one passcode, so once one is matched the rest of
+    # its codes are guaranteed DENIEDs — drop it from the task list. This also
+    # stops the match from keeping that tenant's 5-minute lock counter hot,
+    # which would lock out manual probes against the matched tenant.
+    targets = [t for t in targets if t["name"] not in matches]
+
     # Interleave round-robin across tenants (code-major), NOT target-major. If
     # all of one tenant's tasks were queued first, every worker would grab them
     # and a single tenant's 5m account lock would park the entire sweep. With
