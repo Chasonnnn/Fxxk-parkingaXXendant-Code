@@ -197,5 +197,61 @@ finally:
 os.remove(bf.FINAL_RESULTS)
 print("all-matched stop OK")
 
+# 10. mid-run pruning: a target that MATCHes while the sweep is running must
+#     have its still-queued futures cancelled, so workers move on to the
+#     remaining targets instead of burning guaranteed DENIEDs (the
+#     running-process twin of the startup filter).
+class _SweepArgs10:
+    interval = 0
+    timeout = 5
+    verbose = False
+    fresh = True
+    stop_on_match = False
+    no_stage_2 = True
+    no_proxy = True
+    proxy_file = None
+    start = 0
+    end = 4
+    workers = 1
+
+_targets10 = [{"name": "T1", "tenant": "T1"}, {"name": "T2", "tenant": "T2"}]
+_seen10 = []
+
+def _fake_validate10(target, code, args):
+    _seen10.append((target["name"], code))
+    if target["name"] == "T1" and code == "0000":
+        time.sleep(0.15)  # let the collector land T1's MATCH and prune
+    elif target["name"] == "T2":
+        time.sleep(0.05)  # give the collector time to prune between picks
+    if target["name"] == "T1":
+        return {"target": target["name"], "code": code, "outcome": "MATCH",
+                "message": "test", "status": 200}
+    return {"target": target["name"], "code": code, "outcome": "DENIED",
+            "message": "test", "status": 401}
+
+_real_validate10 = bf.validate_code
+bf.validate_code = _fake_validate10
+bf.FINAL_RESULTS = os.path.join(os.environ.get("TMPDIR", "/tmp"),
+                                "results_test10.json")
+try:
+    bf.STOP.clear()
+    bf.MATCHES.clear()
+    for _k in list(bf.STATS):
+        bf.STATS[_k] = 0
+    bf.FINAL_COUNT = 0
+    bf.run_probe_sweep(targets=_targets10,
+                       codes=[f"{i:04d}" for i in range(5)],
+                       args=_SweepArgs10())
+    assert bf.MATCHES == {"T1": "0000"}, bf.MATCHES
+    t1_seen = [c for (n, c) in _seen10 if n == "T1"]
+    t2_seen = [c for (n, c) in _seen10 if n == "T2"]
+    assert t1_seen == ["0000"], f"T1 must run exactly once, saw {t1_seen}"
+    assert sorted(t2_seen) == [f"{i:04d}" for i in range(5)], t2_seen
+    assert bf.STATS["MATCH"] == 1 and bf.STATS["DENIED"] == 5, bf.STATS
+finally:
+    bf.validate_code = _real_validate10
+os.remove(bf.FINAL_RESULTS)
+print("mid-run pruning OK")
+
 os.remove(bf.ATTEMPTS_LOG)
 print("ALL OFFLINE TESTS PASS")

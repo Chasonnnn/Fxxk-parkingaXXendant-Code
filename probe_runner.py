@@ -769,7 +769,23 @@ def run_probe_sweep(targets, codes, args):
                 FINAL_COUNT += 1
                 count = FINAL_COUNT
                 if result["outcome"] == "MATCH":
-                    MATCHES[result["target"]] = result["code"]
+                    matched_name = result["target"]
+                    MATCHES[matched_name] = result["code"]
+                    # Mid-run pruning: a tenant holds exactly one passcode, so
+                    # once its code is found every still-queued probe for it is
+                    # a guaranteed DENIED. Cancel those futures now — the
+                    # running-process twin of the startup filter above — and
+                    # hand the workers back to the remaining targets. This
+                    # also lets the matched tenant's 5-minute lock counter go
+                    # cold. Cancelled futures are skipped by as_completed();
+                    # their (tenant, code) pairs stay unrecorded, so a resume
+                    # would re-check them only if the sweep restarts before
+                    # every target has matched.
+                    pruned = sum(1 for fut, (t, _c) in future_to_task.items()
+                                 if t["name"] == matched_name and fut.cancel())
+                    if pruned:
+                        print(f"=== {matched_name} matched mid-run — pruned "
+                              f"{pruned} queued probe(s) for it ===")
                     # Scan all targets, but stop as soon as every target has a
                     # code — scanning the remaining codes can no longer find
                     # anything new. (--stop-on-match keeps its first-match
